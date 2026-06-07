@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>#FuckAllRapist — Edukasi Anti Kekerasan Seksual</title>
+<meta name="description" content="Program edukasi interaktif tentang pencegahan kekerasan seksual, consent, dan perlindungan korban."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+<style>
+:root {
+  --bg: #FFF5F9;
+  --bg2: #FFF0F5;
+  --surface: #FFFFFF;
+  --surface-hover: #FFFAFC;
+  --border: #F5D0DE;
+  --border-strong: #E8A8C0;
+  --pink-50: #FFF1F5;
+  --pink-100: #FFE4ED;
+  --pink-200: #FECDD6;
+  --pink-300: #FCA5BF;
+  --pink-400: #F472A8;
+  --pink-500: #EC4899;
+  --pink-600: #DB2777;
+  --pink-700: #BE185D;
+  --pink-800: #9D174D;
+  --pink-900: #831843;
+  --text-primary: #1A0A12;
+  --text-secondary: #5C3A4A;
+  --text-tertiary: #9A7080;
+  --text-accent: #9D174D;
+  --green-50: #F0FDF4; --green-100: #DCFCE7; --green-500: #22C55E; --green-600: #16A34A; --green-700: #15803D; --green-800: #166534;
+  --red-50: #FEF2F2; --red-100: #FEE2E2; --red-500: #EF4444; --red-600: #DC2626; --red-700: #B91C1C;
+  --shadow-sm: 0 1px 2px rgba(26,10,18,.04);
+  --shadow-md: 0 4px 16px rgba(26,10,18,.06);
+  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-full: 9999px;
+  --transition: 200ms cubic-bezier(.4,0,.2,1);
+  --pixel: 'Silkscreen', monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text-primary); min-height: 100vh; line-height: 1.6; position: relative; }
+
+/* pixel grid bg */
+body::before {
+  content: '';position: fixed;inset: 0;z-index: 0;pointer-events: none;
+  background-image:
+    linear-gradient(rgba(236,72,153,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(236,72,153,.03) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.topbar {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255,245,249,.88);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px; height: 56px;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: box-shadow var(--transition);
+}
+.topbar.scrolled { box-shadow: var(--shadow-sm); }
+.topbar-brand {
+  font-family: var(--pixel); font-size: 13px; font-weight: 700; color: var(--pink-700);
+  display: flex; align-items: center; gap: 8px;
+}
+.topbar-brand .dot {
+  width: 8px; height: 8px; border-radius: 2px;
+  background: linear-gradient(135deg, var(--pink-400), var(--pink-600));
+  image-rendering: pixelated;
+}
+.topbar-user {
+  display: none; align-items: center; gap: 8px;
+  font-size: 13px; font-weight: 500; color: var(--text-secondary);
+  background: var(--pink-50); border: 1px solid var(--pink-100);
+  padding: 6px 14px 6px 10px; border-radius: var(--radius-full);
+}
+.topbar-user .avatar {
+  width: 24px; height: 24px; border-radius: 4px;
+  background: linear-gradient(135deg, var(--pink-300), var(--pink-500));
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--pixel); font-size: 10px; font-weight: 700; color: white;
+  image-rendering: pixelated;
+}
+
+.page { max-width: 660px; margin: 0 auto; padding: 40px 24px 100px; display: none; animation: fadeUp .4s ease both; position: relative; z-index: 1; }
+.page.active { display: block; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+.eyebrow { font-family: var(--pixel); font-size: 10px; font-weight: 400; letter-spacing: .06em; text-transform: uppercase; color: var(--pink-600); margin-bottom: 12px; }
+.heading-xl { font-family: var(--pixel); font-size: clamp(24px, 5vw, 32px); font-weight: 700; line-height: 1.3; color: var(--text-primary); }
+.heading-xl em { font-style: normal; color: var(--pink-600); }
+.heading-lg { font-family: var(--pixel); font-size: 18px; font-weight: 700; color: var(--text-primary); }
+.body-lg { font-size: 15px; color: var(--text-secondary); line-height: 1.7; }
+.divider { height: 2px; background: repeating-linear-gradient(90deg, var(--pink-200) 0 4px, transparent 4px 8px); margin: 32px 0; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border: none; border-radius: 4px; font-family: var(--pixel);
+  font-weight: 700; font-size: 12px; padding: 12px 24px;
+  transition: all var(--transition); position: relative; overflow: hidden;
+  text-transform: uppercase; letter-spacing: .02em;
+}
+.btn-primary { background: linear-gradient(135deg, var(--pink-500), var(--pink-600)); color: white; box-shadow: 0 3px 0 var(--pink-800), 0 4px 12px rgba(236,72,153,.3); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 0 var(--pink-800), 0 8px 20px rgba(236,72,153,.35); }
+.btn-primary:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--pink-800); }
+.btn-primary:disabled { background: var(--border); color: var(--text-tertiary); box-shadow: 0 3px 0 #d4b8c4; cursor: not-allowed; transform: none; }
+.btn-ghost { background: transparent; color: var(--pink-700); border: 2px solid var(--border-strong); }
+.btn-ghost:hover { background: var(--pink-50); border-color: var(--pink-400); }
+.btn-full { width: 100%; }
+.btn i { font-size: 14px; }
+
+.steps { display: flex; flex-direction: column; gap: 0; margin: 32px 0; }
+.step { display: flex; align-items: center; gap: 16px; padding: 16px 20px; background: var(--surface); border: 2px solid var(--border); transition: all var(--transition); }
+.step:first-child { border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
+.step:last-child { border-radius: 0 0 var(--radius-sm) var(--radius-sm); }
+.step + .step { border-top: none; }
+.step:hover { background: var(--surface-hover); }
+.step-num { width: 32px; height: 32px; border-radius: 4px; background: linear-gradient(135deg, var(--pink-100), var(--pink-200)); display: flex; align-items: center; justify-content: center; font-family: var(--pixel); font-size: 12px; font-weight: 700; color: var(--pink-800); flex-shrink: 0; }
+.step-info { flex: 1; }
+.step-title { font-family: var(--pixel); font-size: 12px; font-weight: 700; color: var(--text-primary); margin-bottom: 2px; }
+.step-desc { font-size: 12px; color: var(--text-tertiary); }
+.step-icon { font-size: 18px; color: var(--pink-400); }
+
+.input-group { margin-top: 28px; }
+.input-label { display: block; font-family: var(--pixel); font-size: 10px; font-weight: 400; color: var(--text-secondary); margin-bottom: 8px; text-transform: uppercase; }
+.input-row { display: flex; gap: 10px; }
+.text-input { flex: 1; padding: 12px 16px; border: 2px solid var(--border); border-radius: 4px; font-size: 15px; color: var(--text-primary); background: var(--surface); outline: none; transition: all var(--transition); }
+.text-input:focus { border-color: var(--pink-400); box-shadow: 0 0 0 3px rgba(244,114,168,.15); }
+.text-input::placeholder { color: var(--text-tertiary); }
+
+.progress { margin-bottom: 28px; }
+.progress-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.progress-label { font-family: var(--pixel); font-size: 10px; font-weight: 400; color: var(--text-tertiary); text-transform: uppercase; }
+.progress-count { font-family: var(--pixel); font-size: 10px; font-weight: 700; color: var(--pink-600); }
+.progress-track { height: 6px; background: var(--border); border-radius: 2px; overflow: hidden; image-rendering: pixelated; }
+.progress-fill { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--pink-400), var(--pink-500)); transition: width .5s cubic-bezier(.4,0,.2,1); }
+
+.quiz-question { font-size: 16px; font-weight: 500; line-height: 1.65; color: var(--text-primary); margin-bottom: 20px; }
+.quiz-options { display: flex; flex-direction: column; gap: 8px; }
+.opt { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; background: var(--surface); border: 2px solid var(--border); border-radius: 4px; cursor: pointer; text-align: left; width: 100%; transition: all var(--transition); font-family: inherit; }
+.opt:hover { border-color: var(--pink-300); background: var(--pink-50); }
+.opt.selected { border-color: var(--pink-400); background: var(--pink-50); }
+.opt.correct { border-color: var(--green-500); background: var(--green-50); }
+.opt.wrong { border-color: var(--red-500); background: var(--red-50); }
+.opt-lbl { min-width: 28px; height: 28px; border-radius: 4px; background: var(--bg2); display: flex; align-items: center; justify-content: center; font-family: var(--pixel); font-size: 10px; font-weight: 700; color: var(--text-tertiary); flex-shrink: 0; transition: all var(--transition); }
+.opt.selected .opt-lbl { background: var(--pink-400); color: white; }
+.opt.correct .opt-lbl { background: var(--green-500); color: white; }
+.opt.wrong .opt-lbl { background: var(--red-500); color: white; }
+.opt-text { font-size: 14px; color: var(--text-primary); line-height: 1.55; padding-top: 3px; }
+.feedback-box { margin-top: 14px; padding: 14px 16px; border-radius: 4px; font-size: 13.5px; line-height: 1.65; display: none; animation: fadeUp .3s ease both; border-left: 4px solid; }
+.feedback-box.show { display: block; }
+.feedback-box.correct { background: var(--green-50); border-color: var(--green-500); color: var(--green-800); }
+.feedback-box.wrong { background: var(--red-50); border-color: var(--red-500); color: var(--red-700); }
+.feedback-box .fb-label { font-family: var(--pixel); font-size: 10px; font-weight: 700; margin-bottom: 4px; display: block; text-transform: uppercase; }
+.quiz-actions { margin-top: 18px; display: flex; flex-direction: column; gap: 8px; }
+
+.edu-card { background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; box-shadow: var(--shadow-sm); animation: fadeUp .35s ease both; }
+.edu-card-header { background: linear-gradient(135deg, var(--pink-500), var(--pink-600)); padding: 20px 24px; display: flex; align-items: center; gap: 14px; position: relative; overflow: hidden; }
+.edu-card-header::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px); background-size: 16px 16px; }
+.edu-card-header .icon-circle { width: 40px; height: 40px; border-radius: 4px; background: rgba(255,255,255,.2); display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; }
+.edu-card-header .icon-circle i { font-size: 20px; color: white; }
+.edu-card-header .header-text { flex: 1; position: relative; z-index: 1; }
+.edu-card-header .header-title { font-family: var(--pixel); font-size: 14px; font-weight: 700; color: white; }
+.edu-card-header .header-sub { font-size: 12px; color: rgba(255,255,255,.7); margin-top: 2px; }
+.edu-card-body { padding: 24px; }
+.edu-section { margin-bottom: 24px; }
+.edu-section:last-child { margin-bottom: 0; }
+.edu-section-label { font-family: var(--pixel); font-size: 10px; font-weight: 400; text-transform: uppercase; color: var(--pink-600); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+.edu-section-label i { font-size: 14px; }
+.edu-section-text { font-size: 14.5px; color: var(--text-secondary); line-height: 1.75; }
+.callout { background: var(--pink-50); border-left: 4px solid var(--pink-400); padding: 14px 16px; border-radius: 0 4px 4px 0; margin: 16px 0; }
+.callout p { font-size: 13.5px; color: var(--text-secondary); line-height: 1.65; }
+.callout strong { color: var(--pink-800); }
+.callout.danger { border-left-color: var(--red-500); background: var(--red-50); }
+.callout.danger p, .callout.danger strong, .callout.danger li { color: var(--red-700); }
+
+.data-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+.data-table th { background: var(--pink-50); color: var(--pink-700); font-family: var(--pixel); font-size: 10px; font-weight: 400; padding: 10px 12px; text-align: left; border-bottom: 2px solid var(--pink-200); text-transform: uppercase; }
+.data-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--text-secondary); }
+.data-table tr:last-child td { border-bottom: none; }
+
+.stat-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin: 16px 0; }
+.stat-card { background: var(--pink-50); border: 2px solid var(--pink-100); border-radius: 4px; padding: 16px 12px; text-align: center; }
+.stat-value { font-family: var(--pixel); font-size: 22px; font-weight: 700; color: var(--pink-700); }
+.stat-label { font-size: 11px; color: var(--text-tertiary); margin-top: 4px; line-height: 1.35; }
+
+.edu-nav { display: flex; gap: 8px; margin-top: 20px; }
+.edu-dots { display: flex; gap: 6px; justify-content: center; margin-top: 14px; }
+.edu-dot { width: 24px; height: 6px; border-radius: 2px; border: none; cursor: pointer; padding: 0; transition: all var(--transition); }
+.edu-dot.active { background: var(--pink-500); width: 36px; }
+.edu-dot.off { background: var(--border); }
+.edu-dot:hover { background: var(--pink-300); }
+
+.score-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 28px; }
+.score-card { background: var(--surface); border: 2px solid var(--border); border-radius: 4px; padding: 20px 14px; text-align: center; }
+.score-card.highlight { border-color: var(--pink-400); background: linear-gradient(135deg, var(--pink-50), var(--pink-100)); }
+.score-value { font-family: var(--pixel); font-size: 28px; font-weight: 700; color: var(--text-primary); }
+.score-card.highlight .score-value { color: var(--pink-700); }
+.score-label { font-family: var(--pixel); font-size: 9px; font-weight: 400; text-transform: uppercase; color: var(--text-tertiary); margin-top: 4px; }
+.score-sub { font-size: 11px; color: var(--text-tertiary); margin-top: 2px; }
+
+.comparison-card { background: var(--surface); border: 2px solid var(--border); border-radius: 4px; padding: 20px; margin-bottom: 24px; }
+.bar-row { margin-bottom: 14px; }
+.bar-row:last-child { margin-bottom: 0; }
+.bar-header { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+.bar-header span:first-child { font-weight: 500; color: var(--text-secondary); }
+.bar-header span:last-child { font-family: var(--pixel); font-size: 11px; font-weight: 700; color: var(--pink-600); }
+.bar-track { height: 10px; background: var(--border); border-radius: 2px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 2px; transition: width .8s cubic-bezier(.4,0,.2,1); }
+
+.motivational { background: var(--pink-50); border-left: 4px solid var(--pink-400); padding: 16px 18px; border-radius: 0 4px 4px 0; margin-bottom: 28px; }
+.motivational p { font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+.motivational strong { color: var(--pink-800); }
+
+.cert-preview { background: linear-gradient(135deg, var(--pink-50), #FFF1F5); border: 2px solid var(--pink-300); border-radius: var(--radius-sm); padding: 32px 28px; text-align: center; position: relative; overflow: hidden; margin-bottom: 24px; }
+.cert-preview::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(236,72,153,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(236,72,153,.04) 1px, transparent 1px); background-size: 20px 20px; }
+.cert-icon-wrap { width: 56px; height: 56px; border-radius: 8px; background: linear-gradient(135deg, var(--pink-400), var(--pink-600)); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; box-shadow: 0 4px 0 var(--pink-800), 0 6px 16px rgba(236,72,153,.3); position: relative; z-index: 1; }
+.cert-icon-wrap i { font-size: 24px; color: white; }
+.cert-title { font-family: var(--pixel); font-size: 16px; font-weight: 700; color: var(--text-primary); margin-bottom: 8px; position: relative; z-index: 1; }
+.cert-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 24px; position: relative; z-index: 1; }
+.cert-actions { display: flex; flex-direction: column; align-items: center; gap: 10px; position: relative; z-index: 1; }
+.cert-done { font-family: var(--pixel); font-size: 10px; color: var(--green-600); display: none; align-items: center; gap: 6px; margin-top: 4px; }
+.cert-done i { font-size: 16px; }
+.result-actions { display: flex; gap: 10px; margin-top: 16px; }
+.result-actions .btn { flex: 1; }
+.footer-note { text-align: center; margin-top: 40px; font-size: 11px; color: var(--text-tertiary); }
+.footer-note strong { color: var(--pink-600); }
+
+@media (max-width: 520px) {
+  .stat-row { grid-template-columns: repeat(3,1fr); }
+  .input-row { flex-direction: column; }
+  .input-row .btn { width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar" id="topbar">
+  <span class="topbar-brand"><span class="dot"></span> FuckAllRapist</span>
+  <div class="topbar-user" id="topbar-user">
+    <span class="avatar" id="topbar-avatar"></span>
+    <span id="topbar-name"></span>
+  </div>
+</nav>
+
+<div class="page active" id="pg-landing">
+  <p class="eyebrow">Kelompok 999 Kelas X &middot; Blok 2.4 Etika &amp; Komunikasi</p>
+  <h1 class="heading-xl"><em>#FuckAllRapist</em><br>Stop Kekerasan Seksual.</h1>
+  <p class="body-lg" style="margin-top:16px;max-width:500px">Program edukasi interaktif tentang pencegahan kekerasan seksual, consent, &amp; perlindungan korban — lengkap dengan penilaian dan sertifikat.</p>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-info"><div class="step-title">Pretest</div><div class="step-desc">10 soal mengukur pengetahuan awalmu</div></div><i class="ti ti-pencil step-icon"></i></div>
+    <div class="step"><div class="step-num">2</div><div class="step-info"><div class="step-title">Materi Edukasi</div><div class="step-desc">5 topik seputar kekerasan seksual & pencegahan</div></div><i class="ti ti-book step-icon"></i></div>
+    <div class="step"><div class="step-num">3</div><div class="step-info"><div class="step-title">Posttest</div><div class="step-desc">Evaluasi pemahaman setelah belajar materi</div></div><i class="ti ti-checkbox step-icon"></i></div>
+    <div class="step"><div class="step-num">4</div><div class="step-info"><div class="step-title">Sertifikat</div><div class="step-desc">Download sertifikat personal dengan skormu</div></div><i class="ti ti-certificate step-icon"></i></div>
+  </div>
+  <div class="divider"></div>
+  <div class="input-group">
+    <label class="input-label" for="nameInput">Masukkan nama untuk memulai</label>
+    <div class="input-row">
+      <input class="text-input" id="nameInput" type="text" placeholder="Nama lengkap..." maxlength="60" autocomplete="off"/>
+      <button class="btn btn-primary" id="startBtn" disabled>Start <i class="ti ti-arrow-right"></i></button>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="pg-pretest">
+  <p class="eyebrow">Step 1 / 4</p><h2 class="heading-lg">Pretest</h2>
+  <p class="body-lg" style="margin-bottom:24px">Jawab 10 soal untuk mengukur pengetahuan awalmu.</p>
+  <div class="progress"><div class="progress-header"><span class="progress-label" id="pre-prog-lbl">Soal 1</span><span class="progress-count" id="pre-prog-num">1 / 10</span></div><div class="progress-track"><div class="progress-fill" id="pre-prog-fill" style="width:10%"></div></div></div>
+  <p class="quiz-question" id="pre-q-text"></p><div class="quiz-options" id="pre-options"></div><div class="feedback-box" id="pre-feedback"></div>
+  <div class="quiz-actions"><button class="btn btn-primary btn-full" id="pre-confirm-btn" disabled>Konfirmasi</button><button class="btn btn-primary btn-full" id="pre-next-btn" style="display:none">Next <i class="ti ti-arrow-right"></i></button></div>
+</div>
+
+<div class="page" id="pg-edu">
+  <p class="eyebrow">Step 2 / 4</p><h2 class="heading-lg">Materi Edukasi</h2>
+  <p class="body-lg" style="margin-bottom:24px">Pelajari seluruh materi sebelum posttest.</p>
+  <div class="progress"><div class="progress-header"><span class="progress-label">Materi</span><span class="progress-count" id="edu-prog-num">1 / 5</span></div><div class="progress-track"><div class="progress-fill" id="edu-prog-fill" style="width:20%"></div></div></div>
+  <div id="edu-content"></div><div class="edu-nav" id="edu-nav"></div><div class="edu-dots" id="edu-dots"></div>
+</div>
+
+<div class="page" id="pg-posttest">
+  <p class="eyebrow">Step 3 / 4</p><h2 class="heading-lg">Posttest</h2>
+  <p class="body-lg" style="margin-bottom:24px">Uji pemahamanmu setelah mempelajari seluruh materi.</p>
+  <div class="progress"><div class="progress-header"><span class="progress-label" id="post-prog-lbl">Soal 1</span><span class="progress-count" id="post-prog-num">1 / 10</span></div><div class="progress-track"><div class="progress-fill" id="post-prog-fill" style="width:10%"></div></div></div>
+  <p class="quiz-question" id="post-q-text"></p><div class="quiz-options" id="post-options"></div><div class="feedback-box" id="post-feedback"></div>
+  <div class="quiz-actions"><button class="btn btn-primary btn-full" id="post-confirm-btn" disabled>Konfirmasi</button><button class="btn btn-primary btn-full" id="post-next-btn" style="display:none">Next <i class="ti ti-arrow-right"></i></button></div>
+</div>
+
+<div class="page" id="pg-result">
+  <p class="eyebrow">Step 4 / 4</p><h2 class="heading-lg" id="res-greeting">Selamat!</h2>
+  <p class="body-lg" style="margin-bottom:28px">Kamu telah menyelesaikan program edukasi <strong>#FuckAllRapist</strong>.</p>
+  <div class="score-grid">
+    <div class="score-card"><div class="score-value" id="res-pre-pct">&mdash;</div><div class="score-label">Pretest</div><div class="score-sub" id="res-pre-sub"></div></div>
+    <div class="score-card"><div class="score-value" id="res-post-pct">&mdash;</div><div class="score-label">Posttest</div><div class="score-sub" id="res-post-sub"></div></div>
+    <div class="score-card highlight"><div class="score-value" id="res-imp">&mdash;</div><div class="score-label">Up</div><div class="score-sub">dari pretest</div></div>
+  </div>
+  <div class="comparison-card"><p class="eyebrow" style="margin-bottom:14px">Perbandingan</p>
+    <div class="bar-row"><div class="bar-header"><span>Pretest</span><span id="bar-pre-pct"></span></div><div class="bar-track"><div class="bar-fill" id="bar-pre" style="background:var(--pink-300);width:0"></div></div></div>
+    <div class="bar-row"><div class="bar-header"><span>Posttest</span><span id="bar-post-pct"></span></div><div class="bar-track"><div class="bar-fill" id="bar-post" style="background:linear-gradient(90deg,var(--pink-400),var(--pink-600));width:0"></div></div></div>
+  </div>
+  <div class="motivational" id="motif-box"></div>
+  <div class="cert-preview">
+    <div class="cert-icon-wrap"><i class="ti ti-certificate"></i></div>
+    <h3 class="cert-title">Sertifikat</h3>
+    <p class="cert-desc" id="cert-desc">Download sertifikat personalmu.</p>
+    <div class="cert-actions"><button class="btn btn-primary" id="downloadCertBtn" style="padding:14px 32px"><i class="ti ti-download"></i> Download (.png)</button><div class="cert-done" id="cert-done"><i class="ti ti-circle-check"></i> Downloaded!</div></div>
+  </div>
+  <div class="result-actions"><button class="btn btn-ghost" id="reviewBtn"><i class="ti ti-book"></i> Ulang Materi</button><button class="btn btn-ghost" id="resetBtn"><i class="ti ti-refresh"></i> Reset</button></div>
+  <p class="footer-note">Kelompok 999 Kelas X &middot; Blok 2.4 Etika dan Komunikasi &middot; FK Unsoed &middot; T.A. 2025/2026<br>by <strong>@alchemis4real</strong></p>
+</div>
+
+<script>
+const PRETEST=[
+  {q:"Kekerasan seksual menurut UU TPKS adalah...",opts:["Hanya pemerkosaan","Setiap perbuatan merendahkan, menghina, atau menyerang tubuh/fungsi reproduksi seseorang secara paksa","Hanya terjadi pada perempuan","Hanya terjadi di tempat gelap"],ans:1,exp:"UU No. 12 Tahun 2022 tentang TPKS mendefinisikan kekerasan seksual secara luas — mencakup pelecehan fisik, verbal, non-fisik, pemaksaan kontrasepsi, pemaksaan perkawinan, dll."},
+  {q:"Consent (persetujuan) dalam konteks seksual harus bersifat...",opts:["Cukup diam berarti setuju","Diberikan secara sadar, sukarela, dan bisa ditarik kapan saja","Hanya perlu sekali di awal","Tidak berlaku dalam pernikahan"],ans:1,exp:"Consent harus diberikan secara sadar (tanpa pengaruh alkohol/obat), sukarela (tanpa paksaan/tekanan), spesifik, dan dapat ditarik kapan saja — termasuk dalam hubungan pernikahan."},
+  {q:"Victim blaming adalah...",opts:["Memberikan dukungan kepada korban","Menyalahkan korban atas kekerasan yang dialaminya","Proses hukum terhadap pelaku","Memberikan edukasi pencegahan"],ans:1,exp:"Victim blaming (menyalahkan korban) seperti 'pakaiannya terlalu terbuka' atau 'kenapa keluar malam' adalah sikap yang SALAH dan memperburuk trauma korban."},
+  {q:"Undang-Undang yang secara khusus mengatur Tindak Pidana Kekerasan Seksual di Indonesia adalah...",opts:["UU No. 23 Tahun 2004","UU No. 35 Tahun 2014","UU No. 12 Tahun 2022 (UU TPKS)","UU No. 39 Tahun 1999"],ans:2,exp:"UU No. 12 Tahun 2022 tentang Tindak Pidana Kekerasan Seksual (UU TPKS) adalah undang-undang khusus yang mengatur pencegahan, penanganan, dan perlindungan korban kekerasan seksual."},
+  {q:"Kekerasan seksual DAPAT terjadi...",opts:["Hanya oleh orang asing","Hanya pada perempuan","Oleh siapa saja termasuk orang terdekat, terhadap siapa saja tanpa memandang gender","Hanya di tempat umum"],ans:2,exp:"Kekerasan seksual dapat dilakukan oleh siapa saja (termasuk pasangan, keluarga, teman) dan menimpa siapa saja (perempuan, laki-laki, anak-anak) di mana saja."},
+  {q:"Dampak psikologis jangka panjang pada korban kekerasan seksual meliputi...",opts:["Tidak ada dampak jika sudah lama berlalu","PTSD, depresi, kecemasan, dan trauma mendalam","Hanya rasa malu sementara","Korban pasti bisa move on dengan cepat"],ans:1,exp:"Korban kekerasan seksual sering mengalami PTSD, depresi berat, gangguan kecemasan, gangguan tidur, dan trauma mendalam yang memerlukan penanganan profesional jangka panjang."},
+  {q:"Yang harus dilakukan jika mengetahui ada korban kekerasan seksual adalah...",opts:["Diam saja karena bukan urusan kita","Menyebarkan informasinya di media sosial","Mendengarkan, mempercayai, dan membantu akses ke layanan bantuan","Memaksa korban untuk segera melapor ke polisi"],ans:2,exp:"Langkah yang benar: dengarkan tanpa menghakimi, percayai ceritanya, jangan memaksa, dan bantu akses ke layanan bantuan (hotline, lembaga perlindungan, konseling)."},
+  {q:"Marital rape (pemerkosaan dalam perkawinan) adalah...",opts:["Hal yang wajar dalam pernikahan","Tidak mungkin terjadi karena sudah menikah","Tindak kekerasan seksual yang tetap melanggar hukum","Bukan masalah serius"],ans:2,exp:"Pemerkosaan dalam perkawinan (marital rape) tetap merupakan kekerasan seksual dan melanggar hukum. Pernikahan BUKAN izin untuk memaksakan hubungan seksual."},
+  {q:"Catcalling (komentar/siulan seksual di ruang publik) termasuk...",opts:["Pujian biasa","Bentuk kekerasan seksual verbal","Hal yang harus diterima dengan senang hati","Bukan masalah hukum"],ans:1,exp:"Catcalling termasuk pelecehan seksual verbal yang dilindungi dalam UU TPKS. Ini bukan pujian — ini adalah bentuk objektifikasi dan intimidasi seksual."},
+  {q:"Hotline pengaduan kekerasan seksual di Indonesia adalah...",opts:["119","129 (Komnas Perempuan)","184","110"],ans:1,exp:"Komnas Perempuan menyediakan hotline 129 untuk pengaduan kekerasan terhadap perempuan. Selain itu ada juga DP3A, LBH APIK, dan Rifka Annisa."}
+];
+
+const POSTTEST=[
+  {q:"Prinsip utama penanganan korban kekerasan seksual adalah...",opts:["Memaksa korban bercerita detail","Mempercayai korban dan tidak menghakimi","Langsung mengekspos pelaku di media","Mengabaikan jika korban tidak mau melapor"],ans:1,exp:"Prinsip utama: percayai korban, dengarkan tanpa menghakimi, jaga kerahasiaan, hormati otonomi korban, dan bantu akses layanan — bukan memaksa atau menyalahkan."},
+  {q:"'No means no' dalam konteks consent berarti...",opts:["Penolakan hanya berlaku jika diucapkan keras","Setiap penolakan harus dihormati tanpa memaksa","Jika tidak mengatakan 'tidak' berarti setuju","Hanya berlaku untuk orang dewasa"],ans:1,exp:"'No means no' berarti setiap bentuk penolakan — verbal maupun non-verbal — harus dihormati. Diam, ragu, atau tidak melawan BUKAN berarti setuju."},
+  {q:"Jenis kekerasan seksual menurut UU TPKS meliputi...",opts:["Hanya pemerkosaan","Pelecehan seksual fisik saja","9 jenis termasuk pelecehan fisik/non-fisik, pemaksaan kontrasepsi, perkawinan paksa, penyiksaan seksual, eksploitasi, dan perbudakan seksual","Hanya yang terjadi di luar pernikahan"],ans:2,exp:"UU TPKS mengatur 9 jenis kekerasan seksual: pelecehan fisik & non-fisik, pemaksaan kontrasepsi, pemaksaan sterilisasi, pemaksaan perkawinan, penyiksaan seksual, eksploitasi seksual, perbudakan seksual, dan kekerasan seksual berbasis elektronik."},
+  {q:"Kekerasan seksual berbasis elektronik (KBSE) mencakup...",opts:["Hanya hacking akun media sosial","Penyebaran konten intim tanpa persetujuan, revenge porn, sextortion","Hanya penipuan online","Tidak diatur dalam hukum"],ans:1,exp:"KBSE mencakup penyebaran foto/video intim tanpa consent (revenge porn), perekaman tanpa izin, ancaman penyebaran (sextortion), dan pelecehan seksual online. Diatur dalam UU TPKS dengan pidana berat."},
+  {q:"Dampak kekerasan seksual pada korban laki-laki...",opts:["Tidak ada karena laki-laki tidak bisa menjadi korban","Sama beratnya — trauma, malu, PTSD, dan stigma berlipat","Lebih ringan dibanding korban perempuan","Laki-laki pasti bisa melawan"],ans:1,exp:"Laki-laki BISA menjadi korban kekerasan seksual dan dampaknya sama beratnya. Stigma 'laki-laki harus kuat' justru membuat banyak korban laki-laki tidak berani melapor."},
+  {q:"Peran bystander (saksi) yang benar saat menyaksikan pelecehan seksual adalah...",opts:["Diam saja dan pura-pura tidak melihat","Merekam untuk viral di media sosial","Melakukan intervensi aman: distract, delegate, direct, delay, document","Ikut tertawa agar tidak dianggap aneh"],ans:2,exp:"Teknik 5D Bystander Intervention: Distract (alihkan), Delegate (minta bantuan orang lain), Direct (tegur langsung), Delay (cek korban setelahnya), Document (dokumentasi untuk bukti)."},
+  {q:"Hukuman bagi pelaku kekerasan seksual menurut UU TPKS dapat mencapai...",opts:["Hanya denda ringan","Maksimal 15 tahun penjara dan/atau restitusi kepada korban","Tidak ada hukuman pidana","Hanya teguran"],ans:1,exp:"UU TPKS mengatur hukuman pidana hingga 15 tahun penjara, denda, dan kewajiban restitusi (ganti rugi) kepada korban. Untuk kekerasan seksual terhadap anak, ancamannya lebih berat."},
+  {q:"Lembaga yang dapat membantu korban kekerasan seksual di Indonesia antara lain...",opts:["Tidak ada lembaga yang membantu","Komnas Perempuan, LBH APIK, Rifka Annisa, P2TP2A","Hanya kepolisian","Hanya rumah sakit"],ans:1,exp:"Banyak lembaga yang siap membantu: Komnas Perempuan (129), LBH APIK, Rifka Annisa, P2TP2A (di setiap provinsi), Women's Crisis Center, dan unit PPA Kepolisian."},
+  {q:"Toxic masculinity berkontribusi pada kekerasan seksual karena...",opts:["Tidak ada hubungannya","Mempromosikan dominasi, agresi, dan anggapan bahwa laki-laki berhak atas tubuh perempuan","Membuat laki-laki lebih sehat","Adalah hal yang positif"],ans:1,exp:"Toxic masculinity mempromosikan dominasi, agresi, penindasan emosi, dan rasa 'berhak' (entitlement) yang menjadi akar budaya pemerkosaan (rape culture)."},
+  {q:"Cara paling efektif untuk mencegah kekerasan seksual secara sistemik adalah...",opts:["Mengajarkan perempuan untuk berhati-hati","Edukasi consent sejak dini, mengubah budaya, dan menegakkan hukum","Memisahkan laki-laki dan perempuan","Melarang pakaian tertentu"],ans:1,exp:"Pencegahan sistemik harus fokus pada edukasi consent sejak dini, mengubah norma budaya yang permisif, menegakkan hukum secara tegas, dan memberdayakan korban — BUKAN membatasi korban."}
+];
+
+const EDU=[
+  {icon:"ti-alert-octagon",title:"Apa itu Kekerasan Seksual?",sub:"Definisi, jenis, dan ruang lingkup",
+  html:`<div class="edu-section"><div class="edu-section-label"><i class="ti ti-info-circle"></i> Definisi</div><p class="edu-section-text"><strong>Kekerasan seksual</strong> adalah setiap perbuatan merendahkan, menghina, melecehkan, dan/atau menyerang tubuh dan/atau fungsi reproduksi seseorang karena ketimpangan relasi kuasa dan/atau gender, yang berakibat penderitaan fisik, psikis, seksual, dan/atau ekonomi.</p>
+  <div class="callout"><p><strong>UU TPKS No. 12/2022</strong> mengakui 9 jenis kekerasan seksual dan memberikan perlindungan hukum yang komprehensif bagi korban.</p></div></div>
+  <div class="edu-section"><div class="edu-section-label"><i class="ti ti-list"></i> 9 Jenis Kekerasan Seksual (UU TPKS)</div>
+  <table class="data-table"><thead><tr><th>No</th><th>Jenis</th><th>Contoh</th></tr></thead><tbody>
+  <tr><td>1</td><td>Pelecehan seksual non-fisik</td><td>Catcalling, komentar seksual, siulan</td></tr>
+  <tr><td>2</td><td>Pelecehan seksual fisik</td><td>Sentuhan tidak diinginkan, meraba</td></tr>
+  <tr><td>3</td><td>Pemaksaan kontrasepsi</td><td>Memaksa pasangan pakai/tidak pakai kontrasepsi</td></tr>
+  <tr><td>4</td><td>Pemaksaan sterilisasi</td><td>Memaksa operasi sterilisasi</td></tr>
+  <tr><td>5</td><td>Pemaksaan perkawinan</td><td>Kawin paksa, kawin anak</td></tr>
+  <tr><td>6</td><td>Penyiksaan seksual</td><td>Kekerasan fisik pada organ seksual</td></tr>
+  <tr><td>7</td><td>Eksploitasi seksual</td><td>Prostitusi paksa, pornografi paksa</td></tr>
+  <tr><td>8</td><td>Perbudakan seksual</td><td>Perdagangan orang untuk tujuan seksual</td></tr>
+  <tr><td>9</td><td>KBSE</td><td>Revenge porn, sextortion, pelecehan online</td></tr>
+  </tbody></table></div>
+  <div class="edu-section"><div class="edu-section-label"><i class="ti ti-chart-dots-3"></i> Fakta di Indonesia</div>
+  <div class="stat-row"><div class="stat-card"><div class="stat-value">431K</div><div class="stat-label">kasus dilaporkan ke Komnas Perempuan (2023)</div></div><div class="stat-card"><div class="stat-value">1/3</div><div class="stat-label">perempuan pernah alami kekerasan</div></div><div class="stat-card"><div class="stat-value">93%</div><div class="stat-label">pelaku adalah orang yang dikenal korban</div></div></div></div>`},
+  {icon:"ti-heart-handshake",title:"Consent & Batasan",sub:"Memahami persetujuan seksual yang sah",
+  html:`<div class="edu-section"><div class="edu-section-label"><i class="ti ti-check"></i> Apa itu Consent?</div><p class="edu-section-text"><strong>Consent</strong> adalah persetujuan yang diberikan secara sadar, sukarela, dan antusias untuk melakukan aktivitas seksual. Consent adalah HAK, bukan bonus.</p></div>
+  <div class="edu-section"><div class="edu-section-label"><i class="ti ti-checklist"></i> Syarat Consent yang Sah (FRIES)</div>
+  <ul style="margin:0 0 0 18px;font-size:14.5px;color:var(--text-secondary);line-height:2.2">
+  <li><strong>Freely given</strong> — diberikan tanpa paksaan, tekanan, atau ancaman</li>
+  <li><strong>Reversible</strong> — bisa ditarik kapan saja, bahkan di tengah aktivitas</li>
+  <li><strong>Informed</strong> — tahu apa yang disetujui</li>
+  <li><strong>Enthusiastic</strong> — antusias, bukan hanya "tidak menolak"</li>
+  <li><strong>Specific</strong> — setuju untuk satu hal ≠ setuju untuk semua hal</li>
+  </ul></div>
+  <div class="edu-section"><div class="edu-section-label"><i class="ti ti-x"></i> Yang BUKAN Consent</div>
+  <div class="callout danger"><p><strong>Ini BUKAN persetujuan:</strong></p>
+  <ul style="margin:6px 0 0 16px;font-size:13.5px;line-height:1.9">
+  <li>Diam atau tidak melawan</li>
+  <li>Dalam pengaruh alkohol atau obat</li>
+  <li>Di bawah ancaman atau paksaan</li>
+  <li>Dari anak di bawah umur</li>
+  <li>Dari orang yang tidak sadar</li>
+  <li>"Iya" karena takut akan konsekuensi</li>
+  <li>Consent masa lalu (pernah setuju ≠ selalu setuju)</li>
+  <li>Status hubungan (pacar/suami ≠ otomatis consent)</li>
+  </ul></div></div>`},
+  {icon:"ti-mood-sad",title:"Dampak pada Korban",sub:"Trauma dan konsekuensi kekerasan seksual",
+  html:`<div class="edu-section"><div class="edu-section-label"><i class="ti ti-brain"></i> Dampak Psikologis</div>
+  <ul style="margin:0 0 0 18px;font-size:14px;color:var(--text-secondary);line-height:2">
+  <li><strong>PTSD</strong> — flashback, mimpi buruk, hypervigilance</li>
+  <li><strong>Depresi berat</strong> — kehilangan minat, rasa putus asa</li>
+  <li><strong>Gangguan kecemasan</strong> — serangan panik, fobia sosial</li>
+  <li><strong>Gangguan makan</strong> — anoreksia, bulimia sebagai coping mechanism</li>
+  <li><strong>Self-harm & ide bunuh diri</strong> — rasa bersalah yang mendalam</li>
+  <li><strong>Gangguan tidur</strong> — insomnia, mimpi buruk berulang</li>
+  <li><strong>Disosiasi</strong> — merasa terpisah dari tubuh sendiri</li>
+  </ul></div>
+  <div class="edu-section"><div class="edu-section-label"><i class="ti ti-heartbeat"></i> Dampak Fisik</div>
+  <ul style="margin:0 0 0 18px;font-size:14px;color:var(--text-secondary);line-height:2">
+  <li>Cedera fisik pada area genital dan tubuh</li>
+  <li>Risiko penyakit menular seksual (IMS)</li>
+  <li>Kehamilan yang tidak diinginkan</li>
+  <li>Gangguan seksual jangka panjang</li>
+  <li>Nyeri kronis tanpa penyebab jelas (psikosomatis)</li>
+  </ul></div>
+  <div class="edu-section"><div class="edu-section-label"><i class="ti ti-users"></i> Dampak Sosial</div>
+  <div class="callout"><p>Korban sering mengalami <strong>stigma sosial</strong>, dikucilkan, dipaksa menikah dengan pelaku, kehilangan pekerjaan/putus sekolah, dan dianggap "rusak". <strong>Victim blaming</strong> memperburuk semua ini.</p></div>
+  <div class="stat-row"><div class="stat-card"><div class="stat-value">80%</div><div class="stat-label">korban tidak melapor karena malu & takut</div></div><div class="stat-card"><div class="stat-value">63%</div><div class="stat-label">mengalami PTSD</div></div><div class="stat-card"><div class="stat-value">33%</div><div class="stat-label">pernah berpikir untuk bunuh diri</div></div></div></div>`},
+  {icon:"ti-shield-check",title:"Pencegahan & Bystander",sub:"Cara melindungi diri dan orang lain",
+  html:`<div class="edu-section"><div class="edu-section-label"><i class="ti ti-shield"></i> Melindungi Diri</div>
+  <ul style="margin:0 0 0 18px;font-size:14px;color:var(--text-secondary);line-height:2">
+  <li>Kenali <strong>red flags</strong> dalam relasi — posesif, mengontrol, mengancam</li>
+  <li>Percaya <strong>instinct</strong>mu — jika merasa tidak aman, pergi</li>
+  <li>Jaga <strong>minumanmu</strong> di acara sosial</li>
+  <li>Simpan nomor darurat di <strong>speed dial</strong></li>
+  <li>Komunikasikan <strong>batasan</strong> dengan jelas</li>
+  </ul>
+  <div class="callout"><p><strong>INGAT:</strong> Pencegahan bukan berarti membatasi kebebasan korban. Yang harus berubah adalah perilaku pelaku dan budaya yang permisif, BUKAN pakaian atau gerak-gerik korban.</p></div></div>
+  <div class="edu-section"><div class="edu-section-label"><i class="ti ti-eye"></i> Teknik 5D Bystander Intervention</div>
+  <table class="data-table"><thead><tr><th>Teknik</th><th>Cara</th></tr></thead><tbody>
+  <tr><td><strong>Distract</strong></td><td>Alihkan perhatian — tanya arah, pura-pura kenal korban</td></tr>
+  <tr><td><strong>Delegate</strong></td><td>Minta bantuan orang lain — security, teman, petugas</td></tr>
+  <tr><td><strong>Direct</strong></td><td>Tegur langsung — "Hey, hentikan itu" (jika aman)</td></tr>
+  <tr><td><strong>Delay</strong></td><td>Cek kondisi korban setelah insiden</td></tr>
+  <tr><td><strong>Document</strong></td><td>Dokumentasi untuk bukti (BUKAN untuk viral!)</td></tr>
+  </tbody></table></div>
+  <div class="edu-section"><div class="edu-section-label"><i class="ti ti-heart"></i> Mendukung Korban</div>
+  <ul style="margin:0 0 0 18px;font-size:14px;color:var(--text-secondary);line-height:2">
+  <li><strong>"Aku percaya kamu"</strong> — validasi pengalaman mereka</li>
+  <li><strong>"Ini bukan salahmu"</strong> — hilangkan rasa bersalah</li>
+  <li><strong>"Kamu tidak sendirian"</strong> — tawarkan dukungan</li>
+  <li><strong>Jangan memaksa melapor</strong> — hormati keputusan korban</li>
+  <li><strong>Jaga kerahasiaan</strong> — jangan ceritakan tanpa izin</li>
+  </ul></div>`},
+  {icon:"ti-gavel",title:"Hukum & Layanan Bantuan",sub:"Perlindungan hukum dan akses bantuan",
+  html:`<div class="edu-section"><div class="edu-section-label"><i class="ti ti-scale"></i> UU TPKS No. 12/2022</div><p class="edu-section-text">UU TPKS merupakan terobosan hukum di Indonesia yang memberikan perlindungan komprehensif:</p>
+  <ul style="margin:8px 0 0 18px;font-size:14px;color:var(--text-secondary);line-height:2">
+  <li>Mengakui <strong>9 jenis</strong> kekerasan seksual</li>
+  <li>Hak <strong>restitusi</strong> (ganti rugi) bagi korban</li>
+  <li>Hak <strong>pendampingan hukum</strong> gratis</li>
+  <li><strong>Perlindungan identitas</strong> korban dan saksi</li>
+  <li>Hukuman diperberat untuk pelaku di <strong>lingkungan pendidikan</strong></li>
+  <li>Mengatur <strong>KBSE</strong> (kekerasan berbasis elektronik)</li>
+  </ul></div>
+  <div class="edu-section"><div class="edu-section-label"><i class="ti ti-phone-call"></i> Layanan Bantuan</div>
+  <table class="data-table"><thead><tr><th>Lembaga</th><th>Kontak</th><th>Layanan</th></tr></thead><tbody>
+  <tr><td><strong>Komnas Perempuan</strong></td><td>129</td><td>Pengaduan, rujukan, konseling</td></tr>
+  <tr><td><strong>LBH APIK</strong></td><td>(021) 87797289</td><td>Bantuan hukum gratis</td></tr>
+  <tr><td><strong>Rifka Annisa</strong></td><td>(0274) 552279</td><td>Konseling, shelter, pendampingan</td></tr>
+  <tr><td><strong>P2TP2A</strong></td><td>Tiap provinsi</td><td>Perlindungan & pemberdayaan</td></tr>
+  <tr><td><strong>Unit PPA Polri</strong></td><td>110</td><td>Pelaporan tindak pidana</td></tr>
+  </tbody></table>
+  <div class="callout"><p><strong>Kamu tidak sendirian.</strong> Bantuan tersedia 24 jam. Jangan ragu untuk menghubungi jika kamu atau orang terdekat membutuhkan pertolongan.</p></div></div>`}
+];
+
+let userName="",preScore=0,postScore=0;
+let preCur=0,preSelected=null,preConfirmed=false,preAnswers=[];
+let postCur=0,postSelected=null,postConfirmed=false,postAnswers=[];
+let eduCur=0;
+function goPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));const pg=document.getElementById(id);void pg.offsetWidth;pg.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function pct(s,t){return Math.round(s/t*100);}
+window.addEventListener('scroll',()=>{document.getElementById('topbar').classList.toggle('scrolled',window.scrollY>8);});
+const nameInput=document.getElementById('nameInput'),startBtn=document.getElementById('startBtn');
+nameInput.addEventListener('input',()=>{startBtn.disabled=nameInput.value.trim().length<2;});
+nameInput.addEventListener('keydown',e=>{if(e.key==='Enter'&&nameInput.value.trim().length>=2)startProgram();});
+startBtn.addEventListener('click',startProgram);
+function startProgram(){userName=nameInput.value.trim();document.getElementById('topbar-user').style.display='flex';document.getElementById('topbar-avatar').textContent=userName.charAt(0).toUpperCase();document.getElementById('topbar-name').textContent=userName;preCur=0;preSelected=null;preConfirmed=false;preAnswers=[];renderPreQ();goPage('pg-pretest');}
+
+function renderPreQ(){const q=PRETEST[preCur];document.getElementById('pre-prog-lbl').textContent='Soal '+(preCur+1);document.getElementById('pre-prog-num').textContent=(preCur+1)+' / '+PRETEST.length;document.getElementById('pre-prog-fill').style.width=((preCur+1)/PRETEST.length*100)+'%';document.getElementById('pre-q-text').textContent=q.q;const fb=document.getElementById('pre-feedback');fb.style.display='none';fb.classList.remove('show','correct','wrong');document.getElementById('pre-confirm-btn').style.display='';document.getElementById('pre-confirm-btn').disabled=true;document.getElementById('pre-next-btn').style.display='none';preSelected=null;preConfirmed=false;const opts=document.getElementById('pre-options');opts.innerHTML='';['A','B','C','D'].forEach((lbl,i)=>{const btn=document.createElement('button');btn.className='opt';btn.innerHTML='<span class="opt-lbl">'+lbl+'</span><span class="opt-text">'+q.opts[i]+'</span>';btn.onclick=()=>preSelect(i);opts.appendChild(btn);});}
+function preSelect(i){if(preConfirmed)return;preSelected=i;document.querySelectorAll('#pre-options .opt').forEach((b,j)=>b.classList.toggle('selected',j===i));document.getElementById('pre-confirm-btn').disabled=false;}
+document.getElementById('pre-confirm-btn').addEventListener('click',()=>{if(preSelected===null)return;preConfirmed=true;const q=PRETEST[preCur];document.querySelectorAll('#pre-options .opt').forEach((b,j)=>{b.onclick=null;if(j===q.ans)b.classList.add('correct');else if(j===preSelected&&preSelected!==q.ans)b.classList.add('wrong');});const fb=document.getElementById('pre-feedback');const ok=preSelected===q.ans;fb.className='feedback-box show '+(ok?'correct':'wrong');fb.innerHTML='<span class="fb-label">'+(ok?'✓ Benar':'✗ Kurang tepat')+'</span>'+q.exp;fb.style.display='';document.getElementById('pre-confirm-btn').style.display='none';const nxt=document.getElementById('pre-next-btn');nxt.style.display='';nxt.innerHTML=preCur+1<PRETEST.length?'Next <i class="ti ti-arrow-right"></i>':'Done <i class="ti ti-arrow-right"></i>';});
+document.getElementById('pre-next-btn').addEventListener('click',()=>{preAnswers.push({sel:preSelected,ok:preSelected===PRETEST[preCur].ans});if(preCur+1<PRETEST.length){preCur++;renderPreQ();}else{preScore=preAnswers.filter(a=>a.ok).length;eduCur=0;renderEdu();goPage('pg-edu');}});
+
+function renderEdu(){const e=EDU[eduCur];document.getElementById('edu-prog-num').textContent=(eduCur+1)+' / '+EDU.length;document.getElementById('edu-prog-fill').style.width=((eduCur+1)/EDU.length*100)+'%';document.getElementById('edu-content').innerHTML='<div class="edu-card"><div class="edu-card-header"><div class="icon-circle"><i class="ti '+e.icon+'"></i></div><div class="header-text"><div class="header-title">'+e.title+'</div><div class="header-sub">'+e.sub+'</div></div></div><div class="edu-card-body">'+e.html+'</div></div>';const nav=document.getElementById('edu-nav');nav.innerHTML='';if(eduCur>0){const p=document.createElement('button');p.className='btn btn-ghost';p.style.flex='1';p.innerHTML='<i class="ti ti-arrow-left"></i> Back';p.onclick=()=>setEdu(eduCur-1);nav.appendChild(p);}const n=document.createElement('button');n.className='btn btn-primary';n.style.flex='2';if(eduCur<EDU.length-1){n.innerHTML='Next <i class="ti ti-arrow-right"></i>';n.onclick=()=>setEdu(eduCur+1);}else{n.innerHTML='Start Posttest <i class="ti ti-arrow-right"></i>';n.onclick=()=>{postCur=0;postSelected=null;postConfirmed=false;postAnswers=[];renderPostQ();goPage('pg-posttest');};}nav.appendChild(n);const dots=document.getElementById('edu-dots');dots.innerHTML='';EDU.forEach((_,i)=>{const d=document.createElement('button');d.className='edu-dot '+(i===eduCur?'active':'off');d.onclick=()=>setEdu(i);dots.appendChild(d);});}
+function setEdu(i){eduCur=i;renderEdu();window.scrollTo({top:0,behavior:'smooth'});}
+
+function renderPostQ(){const q=POSTTEST[postCur];document.getElementById('post-prog-lbl').textContent='Soal '+(postCur+1);document.getElementById('post-prog-num').textContent=(postCur+1)+' / '+POSTTEST.length;document.getElementById('post-prog-fill').style.width=((postCur+1)/POSTTEST.length*100)+'%';document.getElementById('post-q-text').textContent=q.q;const fb=document.getElementById('post-feedback');fb.style.display='none';fb.classList.remove('show','correct','wrong');document.getElementById('post-confirm-btn').style.display='';document.getElementById('post-confirm-btn').disabled=true;document.getElementById('post-next-btn').style.display='none';postSelected=null;postConfirmed=false;const opts=document.getElementById('post-options');opts.innerHTML='';['A','B','C','D'].forEach((lbl,i)=>{const btn=document.createElement('button');btn.className='opt';btn.innerHTML='<span class="opt-lbl">'+lbl+'</span><span class="opt-text">'+q.opts[i]+'</span>';btn.onclick=()=>postSelect(i);opts.appendChild(btn);});}
+function postSelect(i){if(postConfirmed)return;postSelected=i;document.querySelectorAll('#post-options .opt').forEach((b,j)=>b.classList.toggle('selected',j===i));document.getElementById('post-confirm-btn').disabled=false;}
+document.getElementById('post-confirm-btn').addEventListener('click',()=>{if(postSelected===null)return;postConfirmed=true;const q=POSTTEST[postCur];document.querySelectorAll('#post-options .opt').forEach((b,j)=>{b.onclick=null;if(j===q.ans)b.classList.add('correct');else if(j===postSelected&&postSelected!==q.ans)b.classList.add('wrong');});const fb=document.getElementById('post-feedback');const ok=postSelected===q.ans;fb.className='feedback-box show '+(ok?'correct':'wrong');fb.innerHTML='<span class="fb-label">'+(ok?'✓ Benar':'✗ Kurang tepat')+'</span>'+q.exp;fb.style.display='';document.getElementById('post-confirm-btn').style.display='none';const nxt=document.getElementById('post-next-btn');nxt.style.display='';nxt.innerHTML=postCur+1<POSTTEST.length?'Next <i class="ti ti-arrow-right"></i>':'Results <i class="ti ti-arrow-right"></i>';});
+document.getElementById('post-next-btn').addEventListener('click',()=>{postAnswers.push({sel:postSelected,ok:postSelected===POSTTEST[postCur].ans});if(postCur+1<POSTTEST.length){postCur++;renderPostQ();}else{postScore=postAnswers.filter(a=>a.ok).length;showResult();goPage('pg-result');}});
+
+function showResult(){const total=PRETEST.length;const p1=pct(preScore,total),p2=pct(postScore,total),imp=Math.max(0,p2-p1);document.getElementById('res-greeting').textContent='Selamat, '+userName+'!';document.getElementById('res-pre-pct').textContent=p1+'%';document.getElementById('res-pre-sub').textContent=preScore+'/'+total+' benar';document.getElementById('res-post-pct').textContent=p2+'%';document.getElementById('res-post-sub').textContent=postScore+'/'+total+' benar';document.getElementById('res-imp').textContent='+'+imp+'%';document.getElementById('bar-pre-pct').textContent=p1+'%';document.getElementById('bar-post-pct').textContent=p2+'%';setTimeout(()=>{document.getElementById('bar-pre').style.width=p1+'%';document.getElementById('bar-post').style.width=p2+'%';},200);const msg=p2>=80?'<strong>Luar biasa!</strong> Pemahamanmu tentang pencegahan kekerasan seksual sangat baik.':p2>=60?'<strong>Bagus!</strong> Terus tingkatkan awareness dan sebarkan ke sekitarmu.':'<strong>Terus belajar!</strong> Setiap pengetahuan baru adalah langkah melawan kekerasan seksual.';document.getElementById('motif-box').innerHTML='<p>'+msg+' Jadilah ally — dukung korban, edukasi lingkunganmu, dan lawan rape culture.</p>';document.getElementById('cert-desc').innerHTML='Download sertifikat atas nama <strong>'+userName+'</strong>.';document.getElementById('cert-done').style.display='none';}
+document.getElementById('reviewBtn').addEventListener('click',()=>{goPage('pg-edu');setEdu(0);});
+document.getElementById('resetBtn').addEventListener('click',resetAll);
+function resetAll(){userName='';preScore=0;postScore=0;preCur=0;preSelected=null;preConfirmed=false;preAnswers=[];postCur=0;postSelected=null;postConfirmed=false;postAnswers=[];eduCur=0;document.getElementById('nameInput').value='';document.getElementById('startBtn').disabled=true;document.getElementById('topbar-user').style.display='none';goPage('pg-landing');}
+
+document.getElementById('downloadCertBtn').addEventListener('click',downloadCert);
+function downloadCert(){
+  const total=PRETEST.length;const p1=pct(preScore,total),p2=pct(postScore,total),imp=Math.max(0,p2-p1);
+  const W=1200,H=850;const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;const ctx=canvas.getContext('2d');
+  // bg with pixel grid
+  ctx.fillStyle='#FFF1F5';ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='rgba(236,72,153,0.06)';ctx.lineWidth=1;
+  for(let x=0;x<W;x+=20){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+  for(let y=0;y<H;y+=20){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+  // borders
+  ctx.strokeStyle='#FECDD6';ctx.lineWidth=3;ctx.strokeRect(18,18,W-36,H-36);
+  ctx.strokeStyle='#FCA5BF';ctx.lineWidth=1;ctx.strokeRect(28,28,W-56,H-56);
+  // ribbon
+  const grad=ctx.createLinearGradient(0,0,W,0);grad.addColorStop(0,'#EC4899');grad.addColorStop(1,'#DB2777');
+  ctx.fillStyle=grad;ctx.fillRect(40,40,W-80,90);
+  // pixel overlay on ribbon
+  ctx.fillStyle='rgba(255,255,255,0.04)';
+  for(let x=40;x<W-40;x+=16)for(let y=40;y<130;y+=16){if((x+y)%32===0)ctx.fillRect(x,y,16,16);}
+
+  ctx.fillStyle='#FFFFFF';ctx.font='bold 14px Inter, sans-serif';ctx.textAlign='center';ctx.fillText('SERTIFIKAT PENYELESAIAN',W/2,72);
+  ctx.font='12px Inter, sans-serif';ctx.fillStyle='rgba(255,255,255,.75)';ctx.fillText('PROGRAM EDUKASI — #FUCKALLRAPIST — STOP KEKERASAN SEKSUAL',W/2,100);
+
+  ctx.fillStyle='#9D174D';ctx.font='12px Inter, sans-serif';ctx.textAlign='center';ctx.fillText('STAND UP. SPEAK OUT. STOP SEXUAL VIOLENCE.',W/2,162);
+  ctx.strokeStyle='#FECDD6';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(200,178);ctx.lineTo(W-200,178);ctx.stroke();
+  ctx.fillStyle='#9A7080';ctx.font='14px Inter, sans-serif';ctx.fillText('Diberikan kepada',W/2,215);
+  ctx.fillStyle='#1A0A12';ctx.font='italic bold 48px Georgia, serif';ctx.fillText(userName,W/2,275);
+  ctx.strokeStyle='#FECDD6';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(250,295);ctx.lineTo(W-250,295);ctx.stroke();
+  ctx.fillStyle='#5C3A4A';ctx.font='14px Inter, sans-serif';ctx.fillText('telah menyelesaikan seluruh materi edukasi pada program',W/2,335);
+  ctx.fillStyle='#1A0A12';ctx.font='bold 14px Inter, sans-serif';ctx.fillText('Pencegahan Kekerasan Seksual & Consent — FK Unsoed, Blok 2.4 Etika dan Komunikasi',W/2,360);
+
+  const boxes=[[280,'PRETEST',p1+'%',preScore+'/'+total],[W/2,'POSTTEST',p2+'%',postScore+'/'+total],[W-280,'UP','+'+imp+'%','improvement']];
+  boxes.forEach(([x,label,val,sub],idx)=>{const bw=200,bh=110,bx=x-bw/2,by=400;
+    ctx.fillStyle=idx===2?'#FFE4ED':'#FFF1F5';
+    if(ctx.roundRect){ctx.beginPath();ctx.roundRect(bx,by,bw,bh,8);ctx.fill();}else ctx.fillRect(bx,by,bw,bh);
+    ctx.strokeStyle=idx===2?'#F472A8':'#FECDD6';ctx.lineWidth=1.5;
+    if(ctx.roundRect){ctx.beginPath();ctx.roundRect(bx,by,bw,bh,8);ctx.stroke();}else ctx.strokeRect(bx,by,bw,bh);
+    ctx.fillStyle='#9D174D';ctx.font='bold 10px Inter, sans-serif';ctx.textAlign='center';ctx.fillText(label,x,by+24);
+    ctx.fillStyle=idx===2?'#BE185D':'#1A0A12';ctx.font='bold 38px Georgia, serif';ctx.fillText(val,x,by+70);
+    ctx.fillStyle='#9A7080';ctx.font='11px Inter, sans-serif';ctx.fillText(sub,x,by+92);
+  });
+
+  ctx.strokeStyle='#FECDD6';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(200,550);ctx.lineTo(W-200,550);ctx.stroke();
+  const drawBar=(y,label,val,c)=>{ctx.fillStyle='#9A7080';ctx.font='11px Inter, sans-serif';ctx.textAlign='left';ctx.fillText(label,200,y-6);ctx.fillStyle='#F5D0DE';if(ctx.roundRect){ctx.beginPath();ctx.roundRect(200,y,W-400,10,4);ctx.fill();}else ctx.fillRect(200,y,W-400,10);const g=ctx.createLinearGradient(200,0,200+(W-400)*(val/100),0);g.addColorStop(0,'#F472A8');g.addColorStop(1,c);ctx.fillStyle=g;if(ctx.roundRect){ctx.beginPath();ctx.roundRect(200,y,(W-400)*(val/100),10,4);ctx.fill();}else ctx.fillRect(200,y,(W-400)*(val/100),10);ctx.fillStyle='#9D174D';ctx.font='bold 11px Inter, sans-serif';ctx.textAlign='right';ctx.fillText(val+'%',W-192,y-6);};
+  ctx.fillStyle='#9A7080';ctx.font='10px Inter, sans-serif';ctx.textAlign='center';ctx.fillText('SCORE COMPARISON',W/2,580);
+  drawBar(594,'Pretest',p1,'#FCA5BF');drawBar(624,'Posttest',p2,'#DB2777');
+
+  ctx.fillStyle='#9D174D';ctx.font='bold 12px Inter, sans-serif';ctx.textAlign='center';
+  ctx.fillText('FAKULTAS KEDOKTERAN — UNIVERSITAS JENDERAL SOEDIRMAN',W/2,680);
+  const date=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+  ctx.fillStyle='#9A7080';ctx.font='11px Inter, sans-serif';
+  ctx.fillText('Purwokerto, '+date+'  ·  Kelompok 999 Kelas X  ·  T.A. 2025/2026  ·  by @alchemis4real',W/2,705);
+
+  ctx.save();ctx.globalAlpha=0.03;ctx.font='bold 80px Georgia, serif';ctx.fillStyle='#DB2777';ctx.textAlign='center';ctx.fillText('#FUCKALLRAPIST',W/2,H-55);ctx.restore();
+
+  const link=document.createElement('a');link.download='Sertifikat_FuckAllRapist_'+userName.replace(/\s+/g,'_')+'.png';link.href=canvas.toDataURL('image/png');link.click();document.getElementById('cert-done').style.display='flex';
+}
+</script>
+</body>
+</html>
